@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AI.Assistant.Application/AI.Assistant.Application.csproj" />
+  <Project Path="AI.Assistant.Domain/AI.Assistant.Domain.csproj" />
+  <Project Path="AI.Assistant.Infrastructure/AI.Assistant.Infrastructure.csproj" />
+  <Project Path="AI.Assisttant.Console/AI.Assistant.Console.csproj" />
+</Solution>
