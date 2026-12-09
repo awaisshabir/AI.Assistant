@@ -2,6 +2,8 @@
 using AI.Assistant.Infrastructure.AI;
 using AI.Assistant.Infrastructure.Configurations;
 using AI.Assistant.Infrastructure.Memory;
+using AI.Assistant.Infrastructure.Storages;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -34,8 +36,10 @@ namespace AI.Assistant.Infrastructure
                 return client.GetChatClient(options.Model);
             });
 
+
+            services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
             services.AddSingleton<IAIService, OpenAIService>();
-            services.AddSingleton<IChatMemory, InMemoryChatMemory>();
+            services.AddSingleton<IChatMemory, PersistenceMemory>();
 
 
             return services;
