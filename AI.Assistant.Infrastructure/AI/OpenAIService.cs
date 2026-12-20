@@ -1,4 +1,4 @@
-﻿using AI.Assistant.Application.Interfaces;
+using AI.Assistant.Application.Interfaces;
 using AI.Assistant.Domain.Entities;
 using AI.Assistant.Domain.Enums;
 using OpenAI.Chat;
@@ -60,4 +60,5 @@ namespace AI.Assistant.Infrastructure.AI
 
     }
 }
+
 

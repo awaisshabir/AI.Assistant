@@ -38,7 +38,8 @@ namespace AI.Assistant.Infrastructure
 
 
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
-            services.AddSingleton<IAIService, OpenAIService>();
+            //services.AddSingleton<IAIService, OpenAIService>();
+            services.AddSingleton<IAIService, AgentService>();
             services.AddSingleton<IChatMemory, PersistenceMemory>();
 
 
